@@ -1,103 +1,85 @@
-import Image from "next/image";
+const trend = [
+  { m: "Sep", v: 72 },
+  { m: "Oct", v: 75 },
+  { m: "Nov", v: 74 },
+  { m: "Dec", v: 79 },
+  { m: "Jan", v: 82 },
+  { m: "Feb", v: 85 },
+];
+const stats = [
+  { label: "Students", value: "128" },
+  { label: "Average grade", value: "81%" },
+  { label: "Assessments this term", value: "14" },
+  { label: "Reports awaiting review", value: "3" },
+];
+const strengths = ["Algebra problem solving", "Reading comprehension", "Class participation"];
+const improve = ["Lab report writing", "Geometry proofs", "Time management on tests"];
+const recent = [
+  ["Unit 3 Quiz", "Math 7", "86%"],
+  ["Essay Draft", "English 8", "78%"],
+  ["Lab Practical", "Science 9", "91%"],
+];
 
-export default function Home() {
+export default function Dashboard() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div>
+      <h1 className="text-2xl font-bold">Dashboard</h1>
+      <p className="mt-1 text-sm text-slate-600">Academic progress at a glance (demo data).</p>
+      <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map((s) => (
+          <div key={s.label} className="rounded-lg border bg-white p-4">
+            <p className="text-xs text-slate-500">{s.label}</p>
+            <p className="mt-1 text-2xl font-bold">{s.value}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-6 grid gap-4 lg:grid-cols-3">
+        <div className="rounded-lg border bg-white p-4 lg:col-span-2">
+          <h2 className="font-semibold">Average grade by month</h2>
+          <div className="mt-4 flex h-44 items-end gap-3">
+            {trend.map((t) => (
+              <div key={t.m} className="flex flex-1 flex-col items-center justify-end gap-1">
+                <span className="text-xs">{t.v}</span>
+                <div className="w-full rounded-t bg-indigo-500" style={{ height: t.v * 1.4 + "px" }} />
+              </div>
+            ))}
+          </div>
+          <div className="mt-1 flex gap-3">
+            {trend.map((t) => (
+              <span key={t.m} className="flex-1 text-center text-xs text-slate-500">
+                {t.m}
+              </span>
+            ))}
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <div className="rounded-lg border bg-white p-4">
+          <h2 className="font-semibold">Strengths</h2>
+          <ul className="mt-2 list-disc pl-5 text-sm">
+            {strengths.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+          <h2 className="mt-4 font-semibold">Areas to improve</h2>
+          <ul className="mt-2 list-disc pl-5 text-sm">
+            {improve.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="mt-6 rounded-lg border bg-white p-4">
+        <h2 className="font-semibold">Recent assessments</h2>
+        <ul className="mt-2 divide-y text-sm">
+          {recent.map((r) => (
+            <li key={r[0]} className="flex justify-between py-2">
+              <span>
+                {r[0]} <span className="text-slate-500">({r[1]})</span>
+              </span>
+              <span className="font-medium">{r[2]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
