@@ -6,6 +6,16 @@ import Shell from "@/components/Shell";
 export const metadata: Metadata = {
   title: "MasirNama",
   description: "Open-source student academic progress platform",
+  openGraph: {
+    title: "MasirNama",
+    description: "Open-source student academic progress platform",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "MasirNama",
+    description: "Open-source student academic progress platform",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
